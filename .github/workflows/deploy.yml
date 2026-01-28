@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pet-services
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,16 +28,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-          cache-dependency-path: pet-services/package-lock.json
 
       - name: Install dependencies
         run: npm ci
-        working-directory: pet-services
 
       - name: Build
         run: npm run build
-        working-directory: pet-services
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
